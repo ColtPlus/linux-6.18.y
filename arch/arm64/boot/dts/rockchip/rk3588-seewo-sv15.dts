@@ -223,41 +223,41 @@
 		pinctrl-0 = <&usb30_pwren>;
 	};
 
-	pse_pwr: pse-pwr {
+	/*pse_pwr: pse-pwr {
 		compatible = "regulator-fixed";
 		regulator-name = "pse_pwr";
 		enable-active-high;
 		gpio = <&gpio4 RK_PA0 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&pse_pwren>;
-	};
+	};*/
 
-	tp_pwr: tp-pwr {
+	/*tp_pwr: tp-pwr {
 		compatible = "regulator-fixed";
 		regulator-name = "tp_pwr";
 		enable-active-high;
 		gpio = <&gpio1 RK_PC5 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&tp_pwren>;
-	};
+	};*/
 
-	sw20_sel: sw20-sel {
+	/*sw20_sel: sw20-sel {
 		compatible = "regulator-fixed";
 		regulator-name = "sw20_sel";
 		enable-active-high;
 		gpio = <&gpio1 RK_PD2 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&sw20_sel_en>;
-	};
+	};*/
 
-	energy_saving: energy-saving {
+	/*energy_saving: energy-saving {
 		compatible = "regulator-fixed";
 		regulator-name = "energy_saving";
 		enable-active-high;
 		gpio = <&gpio4 RK_PD5 GPIO_ACTIVE_HIGH>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&energy_saving_en>;
-	};
+	};*/
 };
 
 &combphy0_ps {

@@ -28,8 +28,6 @@
 #include <dt-bindings/clock/rockchip,rk3588-cru.h>
 #include "rk3588.dtsi"
 #include "rk3588-rk806-single.dtsi"
-/* vngpu 必须在板级覆盖之前 include: 它会 delete-node 并重定义 gpu/rga/jpege 等,
- * 若放文件末尾会把本文件的 &gpu/&iep 覆盖值反向压掉 */
 
 / {
 	model = "Seewo SV15";
@@ -535,11 +533,6 @@
 &rknn_mmu_0 { status = "okay"; };
 &rknn_mmu_1 { status = "okay"; };
 &rknn_mmu_2 { status = "okay"; };
-
-/* 图像增强模块: 出厂启用, 但被 rk3588-seewo-vngpu.dtsi 置为 disabled, 此处恢复 */
-&iep {
-	status = "okay";
-};
 
 /* ---------------------------------------------------------------------
  * I2C 总线

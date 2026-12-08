@@ -30,7 +30,6 @@
 #include "rk3588-rk806-single.dtsi"
 /* vngpu 必须在板级覆盖之前 include: 它会 delete-node 并重定义 gpu/rga/jpege 等,
  * 若放文件末尾会把本文件的 &gpu/&iep 覆盖值反向压掉 */
-#include "rk3588-seewo-vngpu.dtsi"
 
 / {
 	model = "Seewo SV15";
@@ -1506,15 +1505,4 @@
 	};
 };
 
-/* =====================================================================
- * 未移植项 (在 6.18 mainline 树中无对应 SoC 节点/驱动, 若需完整 ISP 链路
- * 须引入 Rockchip BSP 的 rkcif / rkisp / rkispp / csi2-dphy / mipi*-csi2
- * 及 dmc 调频 OPP 定义, 不属于本文件可自洽覆盖范围):
- *   - rkcif@fdce0000, rkcif-mipi-lvds1/4 及 sditf 全链
- *   - rkisp0/1-vir*, rkispp0/1
- *   - csi2-dcphy1, csi2-dphy1-hw@fedc8000, csi2-dphy3
- *   - mipi1-csi2@fdd20000, mipi4-csi2@fdd50000
- *   - lt6911c_A/B 的 port->csi2 endpoint (仅保留 I2C 设备本体)
- *   - dmc / dmc-opp-table 内存调频 (依赖 BSP pm/DFI)
- *   - cluster0/1/2-opp-table 覆盖 (6.18 由 rk3588-opp.dtsi 提供)
- * ===================================================================== */
+#include "rk3588-seewo-vngpu.dtsi"

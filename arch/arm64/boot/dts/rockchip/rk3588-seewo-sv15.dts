@@ -184,7 +184,7 @@
 		pinctrl-0 = <&vcc5v0_otg_en>;
 	};
 
-	/*sys12v_pwr: sys12v-pwr {
+	sys12v_pwr: sys12v-pwr {
 		compatible = "regulator-fixed";
 		regulator-name = "sys12v_pwr";
 		regulator-boot-on;
@@ -228,7 +228,7 @@
 		pinctrl-0 = <&usb30_pwren>;
 	};
 
-	pse_pwr: pse-pwr {
+	/*pse_pwr: pse-pwr {
 		compatible = "regulator-fixed";
 		regulator-name = "pse_pwr";
 		enable-active-high;
@@ -506,9 +506,17 @@
 	status = "okay";
 };
 
-&rknn_mmu_0 { status = "okay"; };
-&rknn_mmu_1 { status = "okay"; };
-&rknn_mmu_2 { status = "okay"; };
+&rknn_mmu_0 {
+	status = "okay";
+};
+
+&rknn_mmu_1 {
+	status = "okay";
+};
+
+&rknn_mmu_2 {
+	status = "okay";
+};
 
 /* ---------------------------------------------------------------------
  * I2C 总线
@@ -588,7 +596,7 @@
 		bl-on-gpios = <&gpio0 RK_PB7 GPIO_ACTIVE_HIGH>;
 		panel-pwren-gpios = <&gpio2 RK_PC4 GPIO_ACTIVE_HIGH>;
 		bl-pwren-gpios = <&gpio2 RK_PC5 GPIO_ACTIVE_HIGH>;
-		/* 原 dtb 属性名为 rst-gpios*/
+		/* 原 dtb 属性名为 rst-gpios */
 		reset-gpios = <&gpio1 RK_PC4 GPIO_ACTIVE_HIGH>;
 		status = "okay";
 	};
@@ -823,9 +831,13 @@
 	status = "okay";
 };
 
-&hdptxphy0 { status = "okay"; };
+&hdptxphy0 {
+	status = "okay";
+};
 
-&hdptxphy1 { status = "okay"; };
+&hdptxphy1 {
+	status = "okay";
+};
 
 &dp1 {
 	status = "okay";
@@ -971,18 +983,28 @@
 /* ---------------------------------------------------------------------
  * SATA
  * ------------------------------------------------------------------- */
-&sata1 { status = "okay"; };
+&sata1 {
+	status = "okay";
+};
 
-&sata2 { status = "okay"; };
+&sata2 {
+	status = "okay";
+};
 
 /* ---------------------------------------------------------------------
  * PCIe  (地址->控制器映射以本板 BSP 为准: fe150000=x4 fe160000=x2 fe190000=x1l2)
  * ------------------------------------------------------------------- */
-&combphy0_ps { status = "okay"; };
+&combphy0_ps {
+	status = "okay";
+};
 
-&combphy1_ps { status = "okay"; };
+&combphy1_ps {
+	status = "okay";
+};
 
-&combphy2_psu { status = "okay"; };
+&combphy2_psu {
+	status = "okay";
+};
 
 &pcie30phy {
 	data-lanes = <1 1 2 2>;
@@ -1133,9 +1155,12 @@
 };
 
 &gmac1 {
-	status = "okay";
+	status = "disabled";
 	phy-mode = "rgmii";
 	clock_in_out = "output";
+	snps,reset-gpio = <&gpio4 RK_PC3 GPIO_ACTIVE_HIGH>;
+	snps,reset-active-high;
+	snps,reset-delays-us = <0 250000 500000>;
 	pinctrl-names = "default";
 	pinctrl-0 = <&gmac1_miim &gmac1_tx_bus2 &gmac1_rx_bus2
 		     &gmac1_rgmii_clk &gmac1_rgmii_bus>;
@@ -1153,7 +1178,8 @@
 	yt9215_0: switch@1d {
 		compatible = "motorcomm,yt9215";
 		reg = <0x1d>;
-		status = "okay";
+		dsa,member = <1 0>;
+		motorcomm,xmii-ports = <9>;
 
 		mdio {
 			#address-cells = <1>;
@@ -1165,38 +1191,36 @@
 			sw0_phy4: phy@4 { reg = <4>; };
 		};
 
-		ethernet-ports {
-			#address-cells = <1>;
-			#size-cells = <0>;
-
 			ethernet-port@1 {
-				reg = <1>;
-				label = "lan1";
+				reg = <0x01>;
+				label = "lan5";
 				phy-mode = "internal";
-				phy-handle = <&sw0_phy1>;
+				phy-handle = <&sw1phy1>;
 			};
+
 			ethernet-port@2 {
-				reg = <2>;
-				label = "lan2";
+				reg = <0x02>;
+				label = "lan6";
 				phy-mode = "internal";
-				phy-handle = <&sw0_phy2>;
+				phy-handle = <&sw1phy2>;
 			};
+
 			ethernet-port@3 {
-				reg = <3>;
-				label = "lan3";
+				reg = <0x03>;
+				label = "lan7";
 				phy-mode = "internal";
-				phy-handle = <&sw0_phy3>;
+				phy-handle = <&sw1phy3>;
 			};
+
 			ethernet-port@4 {
-				reg = <4>;
-				label = "lan4";
+				reg = <0x04>;
+				label = "lan8";
 				phy-mode = "internal";
-				phy-handle = <&sw0_phy4>;
+				phy-handle = <&sw1phy4>;
 			};
 
 			ethernet-port@9 {
-				reg = <9>;
-				label = "cpu";
+				reg = <0x09>;
 				ethernet = <&gmac0>;
 				phy-mode = "rgmii";
 
@@ -1211,13 +1235,13 @@
 };
 
 &mdio1 {
-	status = "okay";
+	status = "disabled";
 
 	yt9215_1: switch@1d {
 		compatible = "motorcomm,yt9215";
 		reg = <0x1d>;
-		reset-gpios = <&gpio4 RK_PC3 GPIO_ACTIVE_HIGH>;
-		status = "okay";
+		dsa,member = <0 0>;
+		motorcomm,xmii-ports = <9>;
 
 		mdio {
 			#address-cells = <1>;
@@ -1230,40 +1254,41 @@
 		};
 
 		ethernet-ports {
-			#address-cells = <1>;
-			#size-cells = <0>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
 
 			ethernet-port@1 {
-				reg = <1>;
-				label = "lan5";
+				reg = <0x01>;
+				label = "lan1";
 				phy-mode = "internal";
-				phy-handle = <&sw1_phy1>;
-			};
-			ethernet-port@2 {
-				reg = <2>;
-				label = "lan6";
-				phy-mode = "internal";
-				phy-handle = <&sw1_phy2>;
-			};
-			ethernet-port@3 {
-				reg = <3>;
-				label = "lan7";
-				phy-mode = "internal";
-				phy-handle = <&sw1_phy3>;
-			};
-			ethernet-port@4 {
-				reg = <4>;
-				label = "lan8";
-				phy-mode = "internal";
-				phy-handle = <&sw1_phy4>;
+				phy-handle = <&sw0phy1>;
 			};
 
-			/* CPU 口 -> gmac1 */
+			ethernet-port@2 {
+				reg = <0x02>;
+				label = "lan2";
+				phy-mode = "internal";
+				phy-handle = <&sw0phy2>;
+			};
+
+			ethernet-port@3 {
+				reg = <0x03>;
+				label = "lan3";
+				phy-mode = "internal";
+				phy-handle = <&sw0phy3>;
+			};
+
+			ethernet-port@4 {
+				reg = <0x04>;
+				label = "lan4";
+				phy-mode = "internal";
+				phy-handle = <&sw0phy4>;
+			};
+
 			ethernet-port@9 {
-				reg = <9>;
-				label = "cpu";
+				reg = <0x09>;
 				ethernet = <&gmac1>;
-				phy-mode = "rgmii";
+				phy-mode = "rgmii-txid";
 
 				fixed-link {
 					speed = <1000>;
@@ -1371,9 +1396,7 @@
 		vcc5v0_otg_en: vcc5v0-otg-en {
 			rockchip,pins = <4 RK_PA3 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
-	};
 
-	usb-typec {
 		usbc0_int: usbc0-int {
 			rockchip,pins = <4 RK_PA4 RK_FUNC_GPIO &pcfg_pull_up>;
 		};

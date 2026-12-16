@@ -1199,28 +1199,28 @@
 				reg = <0x01>;
 				label = "lan5";
 				phy-mode = "internal";
-				phy-handle = <&sw1phy1>;
+				phy-handle = <&sw1_phy1>;
 			};
 
 			ethernet-port@2 {
 				reg = <0x02>;
 				label = "lan6";
 				phy-mode = "internal";
-				phy-handle = <&sw1phy2>;
+				phy-handle = <&sw1_phy2>;
 			};
 
 			ethernet-port@3 {
 				reg = <0x03>;
 				label = "lan7";
 				phy-mode = "internal";
-				phy-handle = <&sw1phy3>;
+				phy-handle = <&sw1_phy3>;
 			};
 
 			ethernet-port@4 {
 				reg = <0x04>;
 				label = "lan8";
 				phy-mode = "internal";
-				phy-handle = <&sw1phy4>;
+				phy-handle = <&sw1_phy4>;
 			};
 
 			ethernet-port@9 {
@@ -1256,43 +1256,44 @@
 			sw1_phy3: phy@3 { reg = <3>; };
 			sw1_phy4: phy@4 { reg = <4>; };
 		};
+
 
 		ethernet-ports {
 			#address-cells = <0x01>;
 			#size-cells = <0x00>;
-
+
 			ethernet-port@1 {
 				reg = <0x01>;
 				label = "lan1";
 				phy-mode = "internal";
-				phy-handle = <&sw0phy1>;
+				phy-handle = <&sw0_phy1>;
 			};
 
 			ethernet-port@2 {
 				reg = <0x02>;
 				label = "lan2";
 				phy-mode = "internal";
-				phy-handle = <&sw0phy2>;
+				phy-handle = <&sw0_phy2>;
 			};
 
 			ethernet-port@3 {
 				reg = <0x03>;
 				label = "lan3";
 				phy-mode = "internal";
-				phy-handle = <&sw0phy3>;
+				phy-handle = <&sw0_phy3>;
 			};
 
 			ethernet-port@4 {
 				reg = <0x04>;
 				label = "lan4";
 				phy-mode = "internal";
-				phy-handle = <&sw0phy4>;
+				phy-handle = <&sw0_phy4>;
 			};
 
 			ethernet-port@9 {
 				reg = <0x09>;
 				ethernet = <&gmac1>;
-				phy-mode = "rgmii-txid";
+				phy-mode = "rgmii";
 
 				fixed-link {
 					speed = <1000>;

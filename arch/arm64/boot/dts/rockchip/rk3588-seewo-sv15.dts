@@ -1191,6 +1191,10 @@
 			sw0_phy4: phy@4 { reg = <4>; };
 		};
 
+		ethernet-ports {
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+
 			ethernet-port@1 {
 				reg = <0x01>;
 				label = "lan5";

@@ -32,7 +32,7 @@
 		stdout-path = "serial2:1500000n8";
 	};
 
-	/* 显示: 背光 + DSI 屏*/
+/* 显示: 背光 + DSI 屏 */
 	backlight: backlight {
 		compatible = "pwm-backlight";
 		pwms = <&pwm1 0 25000 0>;
@@ -55,7 +55,7 @@
 		status = "okay";
 	};
 
-	/* 按键*/
+/* 按键 */
 	adc_keys: adc-keys {
 		compatible = "adc-keys";
 		io-channels = <&saradc 1>;
@@ -94,7 +94,7 @@
 		status = "okay";
 	};
 
-	/* 风扇*/
+/* 风扇 */
 	pwm_fan1: pwm-fan1 {
 		compatible = "pwm-fan";
 		pwm-names = "fan1";
@@ -119,7 +119,7 @@
 		status = "okay";
 	};
 
-	/* 供电 */
+/* 供电 */
 	vcc12v_dcin: vcc12v-dcin {
 		compatible = "regulator-fixed";
 		regulator-name = "vcc12v_dcin";
@@ -175,7 +175,7 @@
 		pinctrl-0 = <&vcc5v0_otg_en>;
 	};
 
-	/*sys12v_pwr: sys12v-pwr {
+	sys12v_pwr: sys12v-pwr {
 		compatible = "regulator-fixed";
 		regulator-name = "sys12v_pwr";
 		regulator-boot-on;
@@ -219,7 +219,7 @@
 		pinctrl-0 = <&usb30_pwren>;
 	};
 
-	pse_pwr: pse-pwr {
+	/*pse_pwr: pse-pwr {
 		compatible = "regulator-fixed";
 		regulator-name = "pse_pwr";
 		enable-active-high;
@@ -248,14 +248,15 @@
 		pinctrl-0 = <&sw20_sel_en>;
 	};*/
 
-	/* PCIe3.0 电源 */
+/* PCIe3.0 电源 */
 	pcie30_avdd0v75: pcie30-avdd0v75 {
 		compatible = "regulator-fixed";
 		regulator-name = "pcie30_avdd0v75";
 		regulator-boot-on;
 		regulator-always-on;
 		regulator-min-microvolt = <750000>;
-		regulator-max-microvolt = <750000>;
+		regulator-max-microvolt = <750000>;
+
 		vin-supply = <&vdd_0v75_s0>;
 	};
 
@@ -282,12 +283,11 @@
 		vin-supply = <&vcc12v_dcin>;
 	};
 
-	/*声卡
-i2s1-sound : i2s1_8ch <-> dummy-codec
-i2s2-sound : AD82120B i2s2_2ch <-> ad82120b
-hdmi0-sound: i2s5_8ch <-> hdmi0
-hdmi1-sound: i2s6_8ch <-> hdmi1
-dp1-sound  : spdif_tx5 <-> dp1
+/*声卡	i2s1-sound : i2s1_8ch <-> dummy-codec
+	i2s2-sound : AD82120B i2s2_2ch <-> ad82120b
+	hdmi0-sound: i2s5_8ch <-> hdmi0
+	hdmi1-sound: i2s6_8ch <-> hdmi1
+	dp1-sound  : spdif_tx5 <-> dp1
 */
 	dummy_codec_spk: dummy-codec-spk-out {
 		compatible = "rockchip,dummy-codec";
@@ -349,7 +349,7 @@ dp1-sound  : spdif_tx5 <-> dp1
 		};
 	};
 
-	/* 保留*/
+/* 保留
 	seewo_ioctl: seewo-ioctl {
 		status = "okay";
 		compatible = "seewo-ioctl";
@@ -378,18 +378,18 @@ dp1-sound  : spdif_tx5 <-> dp1
 				 <&gpio3 RK_PA5 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>,
 				 <&gpio4 RK_PD2 (GPIO_ACTIVE_LOW | GPIO_LINE_OPEN_DRAIN)>,
 				 <&gpio4 RK_PD3 (GPIO_ACTIVE_LOW | GPIO_LINE_OPEN_DRAIN)>,
-				 <&gpio1 RK_PC7 GPIO_ACTIVE_HIGH>,
-				 <&gpio1 RK_PC6 GPIO_ACTIVE_HIGH>,
+				 <&gpio1 RK_PC7 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>,
+				 <&gpio1 RK_PC6 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>,
 				 <&gpio4 RK_PD0 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>,
 				 <&gpio4 RK_PD1 GPIO_OPEN_DRAIN>,
 				 <&gpio1 RK_PD3 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>,
-				 <&gpio1 RK_PC2 GPIO_ACTIVE_HIGH>,
+				 <&gpio1 RK_PC2 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>,
 				 <&gpio1 RK_PD2 (GPIO_ACTIVE_LOW | GPIO_LINE_OPEN_DRAIN)>,
 				 <&gpio1 RK_PC5 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>,
-				 <&gpio1 RK_PD4 GPIO_ACTIVE_HIGH>;
+				 <&gpio1 RK_PD4 (GPIO_ACTIVE_LOW | GPIO_OPEN_DRAIN)>;
 		pinctrl-names = "default";
 		pinctrl-0 = <&seewoctl_iomux>;
-	};
+	};*/
 
 	fiq_debugger: fiq-debugger {
 		compatible = "rockchip,fiq-debugger";
@@ -467,7 +467,7 @@ dp1-sound  : spdif_tx5 <-> dp1
 	status = "okay";
 };
 
-/* NPU*/
+/* NPU */
 &rknn_core_0 {
 	npu-supply = <&vdd_npu_s0>;
 	sram-supply = <&vdd_npu_s0>;
@@ -746,7 +746,7 @@ dp1-sound  : spdif_tx5 <-> dp1
 	};
 };
 
-/* I2S / SPDIF*/
+/* I2S / SPDIF */
 &i2s1_8ch {
 	pinctrl-names = "default";
 	assigned-clocks = <&cru CLK_I2S1_8CH_RX>;
@@ -776,7 +776,7 @@ dp1-sound  : spdif_tx5 <-> dp1
 	status = "okay";
 };
 
-/* HDMI0 / HDMI1 / DP1 / DSI0*/
+/* HDMI0 / HDMI1 / DP1 / DSI0 */
 &hdmi0 {
 	status = "okay";
 };
@@ -826,7 +826,7 @@ dp1-sound  : spdif_tx5 <-> dp1
 };
 
 /* mipidcphy0 -> dsi0 -> panel (dsi@fde20000 / phy@feda0000)
- * mipidcphy1, 供 csi2-dcphy1 摄像头通路使用 */
+ * mipidcphy1, csi2-dcphy1 摄像头*/
 &mipidcphy0 {
 	status = "okay";
 };
@@ -882,7 +882,7 @@ dp1-sound  : spdif_tx5 <-> dp1
 	};
 };
 
-/* VOP vp3 -> dsi0 -> panel 链路 (原 dtb: route-dsi0 connect=<&vp3_out_dsi0>) */
+/* VOP vp3 -> dsi0 -> panel (原 dtb: route-dsi0 connect=<&vp3_out_dsi0>) */
 &dsi0_in {
 	dsi0_in_vp3: endpoint {
 		remote-endpoint = <&vp3_out_dsi0>;
@@ -952,7 +952,7 @@ dp1-sound  : spdif_tx5 <-> dp1
 	};
 };
 
-/* SATA*/
+/* SATA */
 &sata1 {
 	status = "okay";
 };
@@ -1271,7 +1271,7 @@ dp1-sound  : spdif_tx5 <-> dp1
 	};
 };
 
-/* 其它*/
+/* 其它 */
 &saradc {
 	vref-supply = <&avcc_1v8_s0>;
 	status = "okay";
@@ -1353,7 +1353,7 @@ dp1-sound  : spdif_tx5 <-> dp1
 	};
 };
 
-/* pinctrl引脚*/
+/* pinctrl引脚 */
 &pinctrl {
 	usb {
 		vcc5v0_host_en: vcc5v0-host-en {
@@ -1364,8 +1364,28 @@ dp1-sound  : spdif_tx5 <-> dp1
 			rockchip,pins = <4 RK_PA3 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 
+		usb20_pwren: usb20-pwren {
+			rockchip,pins = <1 RK_PC2 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
+		usb30_pwren: usb30-pwren {
+			rockchip,pins = <1 RK_PC6 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+
 		usbc0_int: usbc0-int {
 			rockchip,pins = <4 RK_PA4 RK_FUNC_GPIO &pcfg_pull_up>;
+		};
+	};
+
+	sys12v {
+		sys12v_pwren: sys12v-pwren {
+			rockchip,pins = <1 RK_PC7 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	sata {
+		sata_pwren: sata-pwren {
+			rockchip,pins = <1 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 
@@ -1384,6 +1404,24 @@ dp1-sound  : spdif_tx5 <-> dp1
 
 		pcie3x2_rst: pcie3x2-rst {
 			rockchip,pins = <1 RK_PB7 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	/*pse {
+		pse_pwren: pse-pwren {
+			rockchip,pins = <4 RK_PA0 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	tp {
+		tp_pwren: tp-pwren {
+			rockchip,pins = <1 RK_PC5 RK_FUNC_GPIO &pcfg_pull_none>;
+		};
+	};
+
+	sw {
+		sw20_sel_en: sw20-sel-en {
+			rockchip,pins = <1 RK_PD2 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
 	};
 
@@ -1408,7 +1446,7 @@ dp1-sound  : spdif_tx5 <-> dp1
 				<1 RK_PC5 RK_FUNC_GPIO &pcfg_pull_none>,
 				<1 RK_PD4 RK_FUNC_GPIO &pcfg_pull_none>;
 		};
-	};
+	};*/
 };
 
 &avcc_1v8_s0 {

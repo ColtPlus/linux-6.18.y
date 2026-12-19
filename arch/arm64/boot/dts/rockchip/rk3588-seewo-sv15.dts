@@ -1140,10 +1140,6 @@
 &mdio0 {
 	status = "okay";
 
-	/* A 方案（与原厂 dtb 一致）：内核侧不把 YT9215RB 当 DSA 交换机管理。
-	 * gmac0 通过自身 fixed-link 直连芯片 CPU 口，芯片跑默认 VLAN 的
-	 * 「傻瓜交换机」模式。原 yt9215_0/switch@1d 及其 sw0_phy1-4 整体移除。
-	 */
 	phy@1 {
 		compatible = "ethernet-phy-ieee802.3-c22";
 		reg = <0x01>;
@@ -1151,9 +1147,6 @@
 };
 
 &mdio1 {
-	/* 第二颗 YT9215RB：gmac1 的管理总线与 i2c8 争用 GPIO3_C2/C3，
-	 * 原厂同样 disabled。原 yt9215_1/switch@1d 及 sw1_phy1-4 整体移除。
-	 */
 	status = "disabled";
 };
 
